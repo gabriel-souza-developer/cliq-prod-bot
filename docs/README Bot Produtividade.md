@@ -1,48 +1,81 @@
-# Bot de Produtividade Zoho Cliq
+# Bot de Produtividade — Zoho Cliq
 
-**Projeto:** Sistema automatizado para envio de metas diárias via Zoho Cliq  
-**Tecnologia:** Node.js + Zoho OAuth 2.0  
-**Nível:** Iniciante/Intermediário  
-**Última atualização:** Janeiro 2026
+**Projeto:** Bot para envio automatizado de mensagens de produtividade via Zoho Cliq  
+**Tecnologia:** Node.js + OAuth 2.0 (Zoho)  
+**Nível:** Iniciante / Intermediário  
+**Status:** MVP em desenvolvimento  
+**Última atualização:** Janeiro de 2026
 
 ---
 
-## Índice da Documentação
+## Visão Geral
 
-Esta documentação está organizada em uma sequência lógica, do conceito à implementação:
+Este projeto tem como objetivo criar um **bot de produtividade** que envia mensagens automáticas no **Zoho Cliq**, informando metas diárias aos usuários.
 
-### 1. Conceitos Fundamentais
+Nesta fase, o foco é:
+- entender OAuth 2.0;
+- configurar a autenticação com o Zoho;
+- estruturar um backend simples em Node.js;
+- garantir um fluxo seguro e estável.
+
+A integração com **Google Sheets ou BI** será adicionada em uma etapa posterior.
+
+---
+
+## Estrutura da Documentação
+
+A documentação foi escrita para ser lida **em ordem**, acompanhando a evolução do projeto passo a passo.
+
+### 00 — Setup Inicial
+**Arquivo:** `00-guia-setup-inicial.md`  
+**Conteúdo:**
+- Instalação de dependências;
+- Criação do ambiente;
+- Primeiro `app.js` rodando.
+
+### 01 — Conceitos Fundamentais OAuth 2.0
 **Arquivo:** `01-conceitos-oauth.md`  
-**Conteúdo:** O que é OAuth 2.0, por que usamos, papéis envolvidos
+**Conteúdo:**
+- O que é OAuth 2.0;
+- Por que ele é necessário;
+- Quem participa do fluxo;
+- O papel dos tokens.
 
-### 2. Configuração no Zoho
-**Arquivo:** `02-configuracao-zoho.md`  
-**Conteúdo:** Passo a passo para criar aplicação no Zoho Developer Console
+### 02 — Configuração e Fluxo OAuth (Zoho)
+**Arquivo:** `02-configuracao-e-fluxo.md`  
+**Conteúdo:**
+- Criação da aplicação no Zoho Developer Console;
+- Configuração do `.env`;
+- Entendimento do fluxo de autorização;
+- Obtenção dos tokens.
 
-### 3. Fluxo OAuth Completo
-**Arquivo:** `03-fluxo-completo.md`  
-**Conteúdo:** As 6 etapas detalhadas do processo de autorização
+### 03 — Implementação em Node.js (MVP)
+**Arquivo:** `03-implementacao-nodejs.md`  
+**Conteúdo:**
+- Estrutura mínima do projeto;
+- Execução do servidor;
+- Fluxo OAuth aplicado no `app.js`;
+- Geração do arquivo `tokens.json`.
 
-### 4. Implementação em Node.js
-**Arquivo:** `04-implementacao-nodejs.md`  
-**Conteúdo:** Código prático, estrutura do projeto, exemplos funcionais
+### 04 — Gerenciamento de Tokens
+**Arquivo:** `04-tokens-gerenciamento.md`  
+**Conteúdo:**
+- Diferença entre access token e refresh token;
+- Estratégia de renovação;
+- Boas práticas de segurança;
+- Preparação para uso contínuo.
 
-### 5. Gerenciamento de Tokens
-**Arquivo:** `05-tokens-gerenciamento.md`  
-**Conteúdo:** Como armazenar, usar e renovar tokens de acesso
-
-### 6. Resolução de Problemas
-**Arquivo:** `06-troubleshooting.md`  
-**Conteúdo:** Erros comuns e suas soluções
+### 05 — Troubleshooting
+**Arquivo:** `05-troubleshooting.md`  
+**Conteúdo:**
+- Erros comuns de OAuth;
+- Problemas com redirect URI;
+- Tokens inválidos ou expirados;
+- Checklist rápido de diagnóstico.
 
 ---
 
-## Visão Geral do Projeto
-
-### Objetivo
-Criar um bot que lê dados de produtividade de uma planilha (Google Sheets/BI) e envia mensagens automáticas diárias para usuários no Zoho Cliq, informando suas metas.
-
-### Arquitetura
+## Arquitetura do Projeto 
 
 ```
 ┌─────────────────────┐
@@ -60,67 +93,70 @@ Criar um bot que lê dados de produtividade de uma planilha (Google Sheets/BI) e
 └─────────────────┘
 ```
 
-### Componentes Principais
 
-1. **Servidor Node.js**
-   - Gerencia autenticação OAuth
-   - Lê dados da planilha
-   - Envia mensagens via Cliq API
-
-2. **OAuth 2.0**
-   - Autoriza o backend a agir no Cliq
-   - Gerencia tokens de acesso
-   - Garante segurança
-
-3. **Bot no Cliq**
-   - Interface para envio de mensagens
-   - Já deve estar criado previamente
+> Integrações com Google Sheets / BI serão adicionadas em uma próxima fase.
 
 ---
 
 ## Pré-requisitos
 
-Antes de começar, certifique-se de ter:
+Antes de iniciar, você deve ter:
 
-- Conta Zoho com acesso ao Cliq
-- Conta Google (para Google Sheets/BI)
-- Node.js instalado (versão 14+)
-- Servidor próprio ou VPS
-- Bot já criado no Zoho Cliq
-- Conhecimento básico de JavaScript
+- Conta Zoho com acesso ao Cliq;
+- Bot já criado no Zoho Cliq;
+- Node.js instalado (versão LTS recomendada);
+- Conhecimento básico de JavaScript;
+- Acesso ao Zoho Developer Console.
 
 ---
 
 ## Como Usar Esta Documentação
 
-### Para entender o conceito primeiro:
-1. Leia `01-conceitos-oauth.md`
-2. Depois `03-fluxo-completo.md`
+### Se você está começando agora
+1. Leia `00-guia-setup-inicial.md`;
+2. Em seguida, `01-conceitos-oauth.md`;
+3. Depois, `02-configuracao-e-fluxo.md`.
 
-### Para implementar diretamente:
-1. Siga `02-configuracao-zoho.md`
-2. Depois `04-implementacao-nodejs.md`
-3. Use `05-tokens-gerenciamento.md` como referência
+### Se você quer ir direto para a prática
+1. Garanta que o setup (arquivo 00) esteja OK;
+2. Siga `02-configuracao-e-fluxo.md`;
+3. Implemente o MVP com `03-implementacao-nodejs.md`.
 
-### Para resolver problemas:
-- Consulte `06-troubleshooting.md`
+### Se algo der errado
+- Consulte `05-troubleshooting.md`.
 
 ---
 
-## Próximos Passos
+## Próximos Passos do Projeto
 
-Recomendamos seguir esta ordem:
+Planejamento natural de evolução:
 
-1. Ler conceitos básicos de OAuth (arquivo 01)
-2. Criar aplicação no Zoho Console (arquivo 02)
-3. Entender o fluxo completo (arquivo 03)
-4. Implementar o código (arquivo 04)
-5. Configurar gerenciamento de tokens (arquivo 05)
+1. Consolidar o fluxo OAuth;
+2. Implementar renovação automática de tokens;
+3. Criar serviço de leitura de dados (Sheets / BI);
+4. Agendar envio diário de mensagens;
+5. Melhorar logs e observabilidade.
 
 ---
 
 ## Observações Importantes
 
-- Os tokens devem ser armazenados de forma segura
-- O refresh token é crítico - se perder, precisa autorizar novamente
-- Teste sempre em ambiente de desenvolvimento primeiro
+- Nunca versione `.env` ou `tokens.json`;
+- O refresh token é crítico — se perder, será necessário refazer o OAuth;
+- Sempre teste em ambiente local antes de produção;
+- Este projeto cresce de forma incremental (não tente pular etapas).
+
+---
+
+## Status Atual
+
+- ✔ Servidor Node.js funcional  
+- ✔ OAuth conceitualmente documentado  
+- ✔ Fluxo de autenticação definido  
+- ⬜ Integração com dados (Sheets / BI)  
+- ⬜ Envio automático de mensagens  
+
+---
+
+**Este README é o ponto de partida do projeto.  
+Siga a documentação na ordem para evitar erros e retrabalho.**

@@ -1,6 +1,10 @@
-# 02 - Configuração e Fluxo OAuth Completo
+# 02 - Configuração e Fluxo OAuth (Zoho)
 
-Este documento cobre todo o processo de configuração e autorização OAuth 2.0 com Zoho, desde a criação da aplicação até o uso dos tokens.
+Objetivo: configurar o client no Zoho e obter o primeiro refresh token.
+
+Pré-requisito:
+- servidor já rodando
+- conceitos do OAuth compreendidos
 
 ---
 
@@ -620,3 +624,7 @@ Com OAuth configurado e funcionando:
 2. Configurar gerenciamento avançado de tokens (arquivo 04)
 3. Testar envio de mensagens no Cliq
 4. Configurar rotinas automatizadas
+
+## Próximo arquivo
+
+Vá para: `03-implementacao-nodejs.md`

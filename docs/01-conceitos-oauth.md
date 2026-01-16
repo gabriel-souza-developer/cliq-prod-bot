@@ -67,36 +67,15 @@ O fluxo OAuth envolve 4 entidades principais:
 **Quem é:** Zoho Cliq API  
 **Função:** Armazena os dados protegidos (mensagens, usuários, canais)
 
-### Diagrama de Interação
 
-```
-┌──────────────────┐
-│ Resource Owner   │
-│ (Você/Admin)     │
-└────────┬─────────┘
-         │
-         │ 1. Autoriza acesso
-         ↓
-┌──────────────────┐
-│ Authorization    │
-│ Server           │
-│ (Zoho Accounts)  │
-└────────┬─────────┘
-         │
-         │ 2. Emite tokens
-         ↓
-┌──────────────────┐
-│ Client           │
-│ (Backend Node.js)│
-└────────┬─────────┘
-         │
-         │ 3. Usa tokens para acessar
-         ↓
-┌──────────────────┐
-│ Resource Server  │
-│ (Zoho Cliq API)  │
-└──────────────────┘
-```
+### 5. Tokens (o mínimo que você precisa saber)
+
+- **Access token**: usado nas requisições; dura pouco (ex.: 1 hora)
+- **Refresh token**: usado para renovar access tokens; é o mais sensível
+
+Regra prática:  
+Se perder o refresh token, precisa autorizar tudo de novo.
+
 
 **Regra importante:** O Node.js NUNCA acessa o Cliq diretamente. Sempre passa pelo Zoho Accounts primeiro para validar os tokens.
 
@@ -156,3 +135,7 @@ OAuth no Zoho permite que nosso backend:
 - Funcione sem intervenção humana
 
 **Resumo:** OAuth é o que torna o bot verdadeiramente automático e seguro.
+
+## Próximo arquivo
+
+Vá para: `01-conceitos-oauth.md`
