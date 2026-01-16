@@ -1,0 +1,23 @@
+{
+  "name": "cliq-prod-bot",
+  "version": "1.0.0",
+  "description": "Aplicação Node.js para interagir com a API do Cliq e automatizar envio de mensagens sobre produtividade.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": [
+    "cliq",
+    "bot",
+    "produtividade",
+    "automação",
+    "nodejs"
+  ],
+  "author": "Gabriel Souza <106005629+gabriel-souza-developer@users.noreply.github.com e Letícia Correia edna.correia@proxxima.net",
+  "license": "ISC",
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
